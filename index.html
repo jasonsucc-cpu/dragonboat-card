@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>端午安康 - 長榮健康醫療 祝您端午節快樂</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="長榮健康醫療 蘇專誠、謝麗玲 祝您端午安康！開啟此互動賀卡，抽取您的端午健康好運福籤，品味佳節溫馨祝福。">
+  <meta name="keywords" content="端午節, 端午安康, 賀卡, 長榮健康醫療, 蘇專誠, 謝麗玲, 互動賀卡">
+  <meta name="author" content="長榮健康醫療">
+  
+  <!-- Import Elegant Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================================================
+       Design System & Variables
+       ========================================================================== */
+    :root {
+      --primary-dark: #022c22;
+      --primary-medium: #064e3b;
+      --primary-light: #0f766e;
+      --gold-deep: #b45309;
+      --gold-bright: #fbbf24;
+      --gold-light: #fef08a;
+      --accent-red: #991b1b;
+      --accent-red-light: #ef4444;
+      --text-light: #f3f4f6;
+      --text-gold: #fde047;
+      --glass-bg: rgba(6, 78, 59, 0.45);
+      --glass-border: rgba(251, 191, 36, 0.3);
+      --shadow-color: rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Serif TC', serif;
+      background: radial-gradient(circle at center, #064e3b 0%, #022c22 70%, #01120e 100%);
+      color: var(--text-light);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1000px;
+    }
+
+    /* Background decorative elements */
+    .bg-decorations {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Golden Moon */
+    .moon {
+      position: absolute;
+      top: 5%;
+      right: 5%;
+      width: 150px;
+      height: 150px;
+      background: radial-gradient(circle, #fef08a 0%, #fbbf24 40%, rgba(251, 191, 36, 0) 70%);
+      border-radius: 50%;
+      filter: blur(10px);
+      opacity: 0.7;
+      animation: pulse 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 0.6; }
+      100% { transform: scale(1.1); opacity: 0.8; }
+    }
+
+    /* Floating Mugwort Leaves */
+    .floating-leaf {
+      position: absolute;
+      background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+      clip-path: polygon(50% 0%, 100% 40%, 80% 100%, 50% 80%, 20% 100%, 0% 40%);
+      opacity: 0.3;
+      filter: blur(0.5px);
+      animation: float-leaf 15s linear infinite;
+    }
+
+    @keyframes float-leaf {
+      0% {
+        transform: translateY(110vh) translateX(-50px) rotate(0deg) scale(0.6);
+        opacity: 0;
+      }
+      10% { opacity: 0.4; }
+      90% { opacity: 0.4; }
+      100% {
+        transform: translateY(-10vh) translateX(100px) rotate(360deg) scale(1);
+        opacity: 0;
+      }
+    }
+
+    /* Traditional Chinese Clouds SVG */
+    .clouds-decor {
+      position: absolute;
+      width: 150px;
+      height: auto;
+      fill: none;
+      stroke: var(--gold-bright);
+      stroke-width: 1.5;
+      opacity: 0.15;
+      animation: float-cloud 20s linear infinite alternate;
+    }
+    
+    .cloud-1 { top: 10%; left: 8%; animation-duration: 25s; }
+    .cloud-2 { top: 30%; right: 10%; animation-duration: 30s; }
+    
+    @keyframes float-cloud {
+      0% { transform: translateX(0) translateY(0); }
+      100% { transform: translateX(50px) translateY(-20px); }
+    }
+
+    /* Water Waves at the bottom */
+    .waves-container {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 120px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .wave {
+      position: absolute;
+      bottom: 0;
+      width: 200%;
+      height: 100%;
+      background-repeat: repeat-x;
+      background-position: 0 bottom;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .wave1 {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,80 C150,110 350,50 500,80 C650,110 850,50 1000,80 C1150,110 1300,80 1450,80 L1450,120 L0,120 Z' fill='%23064e3b' opacity='0.5'/%3E%3C/svg%3E");
+      animation: wave-motion 12s linear infinite;
+      z-index: 3;
+    }
+
+    .wave2 {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,90 C200,50 400,100 600,70 C800,40 1000,100 1200,70 L1200,120 L0,120 Z' fill='%23022c22' opacity='0.8'/%3E%3C/svg%3E");
+      animation: wave-motion 8s linear infinite;
+      z-index: 4;
+    }
+
+    .wave3 {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,95 C150,75 300,95 450,85 C600,75 750,95 900,85 C1050,75 1200,95 1350,85 L1350,120 L0,120 Z' fill='%2301120e'/%3E%3C/svg%3E");
+      animation: wave-motion 15s linear infinite;
+      z-index: 5;
+    }
+
+    @keyframes wave-motion {
+      0% { transform: translateX(0); }
+      50% { transform: translateX(-25%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Sound and Interactive controls */
+    .controls {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      z-index: 100;
+      display: flex;
+      gap: 10px;
+    }
+
+    .control-btn {
+      background: rgba(2, 44, 34, 0.6);
+      border: 1px solid var(--gold-bright);
+      color: var(--gold-bright);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: all 0.3s;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(5px);
+    }
+
+    .control-btn:hover {
+      background: var(--gold-bright);
+      color: var(--primary-dark);
+      transform: scale(1.1);
+      box-shadow: 0 0 12px var(--gold-bright);
+    }
+
+    /* ==========================================================================
+       Card Wrapper & Layout
+       ========================================================================== */
+    .app-container {
+      position: relative;
+      width: 100%;
+      max-width: 650px;
+      height: 800px;
+      z-index: 10;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    @media (max-height: 850px) {
+      .app-container {
+        height: 95vh;
+      }
+    }
+
+    /* ==========================================================================
+       Envelope Container (Landing Page)
+       ========================================================================== */
+    .envelope-box {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #044e3f 0%, #01221a 100%);
+      border: 3px solid var(--gold-bright);
+      border-radius: 16px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 
+                  inset 0 0 40px rgba(251, 191, 36, 0.15);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+      transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow: hidden;
+    }
+
+    .envelope-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border: 1px solid rgba(251, 191, 36, 0.2);
+      margin: 8px;
+      border-radius: 10px;
+      pointer-events: none;
+    }
+
+    /* Chinese Traditional Patterns at corners */
+    .corner-decor {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      border: 2px solid var(--gold-bright);
+      opacity: 0.7;
+    }
+    
+    .corner-tl { top: 20px; left: 20px; border-right: none; border-bottom: none; }
+    .corner-tr { top: 20px; right: 20px; border-left: none; border-bottom: none; }
+    .corner-bl { bottom: 20px; left: 20px; border-right: none; border-top: none; }
+    .corner-br { bottom: 20px; right: 20px; border-left: none; border-top: none; }
+
+    /* Envelope Top Title & Flap */
+    .envelope-header {
+      text-align: center;
+      margin-bottom: 40px;
+      z-index: 10;
+    }
+
+    .envelope-title-small {
+      font-size: 1.1rem;
+      color: var(--gold-bright);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+      display: block;
+    }
+
+    .envelope-title-large {
+      font-family: 'Ma Shan Zheng', cursive;
+      font-size: 4.5rem;
+      color: var(--text-light);
+      text-shadow: 0 0 20px rgba(251, 191, 36, 0.4);
+      letter-spacing: 0.1em;
+      margin-bottom: 20px;
+      line-height: 1.1;
+    }
+
+    /* Wax Seal Button */
+    .seal-container {
+      position: relative;
+      cursor: pointer;
+      z-index: 20;
+      transition: transform 0.3s ease;
+      margin: 20px 0;
+    }
+
+    .seal-container:hover {
+      transform: scale(1.08);
+    }
+
+    .seal-outer {
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle, #b91c1c 0%, #7f1d1d 90%);
+      border-radius: 50%;
+      border: 4px double var(--gold-bright);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5),
+                  0 0 15px rgba(239, 68, 68, 0.3),
+                  inset 0 0 10px rgba(0, 0, 0, 0.5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: seal-breath 2s infinite alternate;
+      position: relative;
+    }
+
+    @keyframes seal-breath {
+      0% { box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 5px rgba(239, 68, 68, 0.3); }
+      100% { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(239, 68, 68, 0.6); }
+    }
+
+    .seal-inner-text {
+      font-family: 'Ma Shan Zheng', cursive;
+      font-size: 1.8rem;
+      color: var(--gold-bright);
+      line-height: 1.1;
+      text-align: center;
+      writing-mode: vertical-rl;
+      letter-spacing: 0.1em;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+    }
+
+    .seal-hint {
+      margin-top: 25px;
+      font-size: 0.95rem;
+      color: var(--gold-light);
+      letter-spacing: 0.25em;
+      animation: pulse 1.5s infinite alternate;
+      z-index: 10;
+    }
+
+    /* Sender Seal Signatures at front */
+    .envelope-footer {
+      position: absolute;
+      bottom: 40px;
+      text-align: center;
+      width: 100%;
+      left: 0;
+      font-size: 1rem;
+      color: rgba(243, 244, 246, 0.75);
+      letter-spacing: 0.15em;
+      line-height: 1.6;
+    }
+
+    .envelope-footer span {
+      color: var(--gold-bright);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       Inner Greeting Card Page
+       ========================================================================== */
+    .card-box {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: var(--glass-bg);
+      border: 2px solid var(--glass-border);
+      border-radius: 16px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9), 
+                  inset 0 0 30px rgba(251, 191, 36, 0.05);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      padding: 35px 25px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+      transform: translateY(100vh) scale(0.7);
+      opacity: 0;
+      pointer-events: none;
+      overflow-y: auto;
+      scrollbar-width: none; /* Firefox */
+    }
+
+    .card-box::-webkit-scrollbar {
+      display: none; /* Safari & Chrome */
+    }
+
+    .card-box::before {
+      content: '';
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      right: 6px;
+      bottom: 6px;
+      border: 1px dashed rgba(251, 191, 36, 0.25);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    /* State Class for Animations */
+    .opened-envelope {
+      transform: translateY(-100vh) rotateX(45deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .opened-card {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Card Layout elements */
+    .card-header {
+      width: 100%;
+      text-align: center;
+      position: relative;
+      margin-bottom: 15px;
+    }
+
+    .card-header-pattern {
+      width: 180px;
+      height: auto;
+      margin: 0 auto 5px;
+      fill: none;
+      stroke: var(--gold-bright);
+      stroke-width: 1.2;
+      opacity: 0.8;
+    }
+
+    .card-title {
+      font-family: 'Ma Shan Zheng', cursive;
+      font-size: 3.5rem;
+      color: var(--gold-bright);
+      text-shadow: 0 0 15px rgba(251, 191, 36, 0.3);
+      letter-spacing: 0.2em;
+      margin-left: 0.2em; /* Align text due to letter spacing */
+    }
+
+    .card-poem {
+      font-style: italic;
+      color: var(--gold-light);
+      font-size: 1rem;
+      letter-spacing: 0.25em;
+      margin: 8px 0;
+      text-align: center;
+      opacity: 0.9;
+    }
+
+    /* Main Letter Text */
+    .card-content {
+      width: 100%;
+      text-align: justify;
+      line-height: 1.8;
+      font-size: 1.05rem;
+      letter-spacing: 0.12em;
+      color: var(--text-light);
+      margin-bottom: 20px;
+      padding: 0 10px;
+    }
+
+    .card-content p {
+      margin-bottom: 12px;
+      text-indent: 2em;
+    }
+
+    /* Senders Signature section */
+    .card-signature {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 25px;
+      padding-right: 15px;
+    }
+
+    .sig-text {
+      text-align: right;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      letter-spacing: 0.15em;
+    }
+
+    .sig-org {
+      font-weight: 600;
+      color: var(--gold-bright);
+    }
+
+    .sig-names {
+      font-size: 1.15rem;
+      color: var(--text-light);
+      font-weight: bold;
+    }
+
+    /* Red Stamp Seal */
+    .sig-seal {
+      width: 55px;
+      height: 55px;
+      background: radial-gradient(circle, #b91c1c 0%, #991b1b 90%);
+      border: 2px solid var(--gold-bright);
+      border-radius: 6px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+      transform: rotate(-5deg);
+    }
+
+    .seal-text-small {
+      font-family: 'Noto Serif TC', serif;
+      font-weight: 900;
+      font-size: 0.85rem;
+      line-height: 1.1;
+      color: var(--gold-bright);
+      text-align: center;
+      writing-mode: vertical-rl;
+      letter-spacing: 1px;
+    }
+
+    /* ==========================================================================
+       Interactive Component: Zongzi Blessing Draw
+       ========================================================================== */
+    .blessing-section {
+      width: 100%;
+      background: rgba(2, 44, 34, 0.4);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      border-radius: 12px;
+      padding: 20px 15px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .blessing-title {
+      font-size: 1.05rem;
+      color: var(--gold-bright);
+      letter-spacing: 0.2em;
+      margin-bottom: 15px;
+      font-weight: 600;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .blessing-title::before, .blessing-title::after {
+      content: '';
+      width: 20px;
+      height: 1px;
+      background: var(--gold-bright);
+      display: inline-block;
+    }
+
+    .zongzi-group {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .zongzi-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      flex: 1;
+    }
+
+    .zongzi-svg-wrap {
+      width: 75px;
+      height: 75px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+    }
+
+    /* Sway animation for Zongzi */
+    .zongzi-item:nth-child(1) .zongzi-svg-wrap { animation: sway 4s ease-in-out infinite alternate; }
+    .zongzi-item:nth-child(2) .zongzi-svg-wrap { animation: sway 4.5s ease-in-out infinite alternate-reverse; }
+    .zongzi-item:nth-child(3) .zongzi-svg-wrap { animation: sway 3.8s ease-in-out infinite alternate 0.5s; }
+
+    @keyframes sway {
+      0% { transform: rotate(-5deg) translateY(0); }
+      100% { transform: rotate(5deg) translateY(-5px); }
+    }
+
+    .zongzi-item:hover .zongzi-svg-wrap {
+      transform: scale(1.2) translateY(-8px) rotate(10deg);
+      filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.8));
+    }
+
+    .zongzi-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+    }
+
+    .zongzi-label {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--text-light);
+      background: rgba(6, 78, 59, 0.7);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      padding: 3px 8px;
+      border-radius: 20px;
+      letter-spacing: 0.1em;
+      transition: all 0.3s;
+    }
+
+    .zongzi-item:hover .zongzi-label {
+      background: var(--gold-bright);
+      color: var(--primary-dark);
+      border-color: var(--gold-bright);
+      font-weight: 600;
+    }
+
+    /* Dragon Boat Silhouette on card bottom */
+    .card-dragon-boat {
+      position: absolute;
+      bottom: 0px;
+      left: 10px;
+      width: 180px;
+      height: auto;
+      opacity: 0.15;
+      pointer-events: none;
+      fill: var(--gold-bright);
+    }
+
+    /* ==========================================================================
+       Modal overlay for showing Drawn Blessings
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(1, 18, 14, 0.85);
+      z-index: 200;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+      backdrop-filter: blur(8px);
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      width: 90%;
+      max-width: 450px;
+      background: radial-gradient(circle at top, #044e3f 0%, #022c22 100%);
+      border: 2px solid var(--gold-bright);
+      border-radius: 16px;
+      box-shadow: 0 0 35px rgba(251, 191, 36, 0.4), inset 0 0 25px rgba(0,0,0,0.5);
+      padding: 30px 25px;
+      text-align: center;
+      position: relative;
+      transform: scale(0.7) translateY(50px);
+      transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .modal-overlay.active .modal-box {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-decor-top {
+      width: 80px;
+      height: auto;
+      margin: 0 auto 10px;
+      fill: none;
+      stroke: var(--gold-bright);
+      stroke-width: 1.5;
+    }
+
+    .modal-seal-title {
+      display: inline-block;
+      font-family: 'Ma Shan Zheng', cursive;
+      font-size: 2.2rem;
+      color: var(--gold-bright);
+      border: 2px solid var(--gold-bright);
+      padding: 2px 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      background: rgba(153, 27, 27, 0.2);
+    }
+
+    .modal-blessing-text {
+      font-size: 1.15rem;
+      line-height: 1.8;
+      color: var(--text-light);
+      margin-bottom: 25px;
+      letter-spacing: 0.12em;
+      text-align: justify;
+      padding: 10px 15px;
+      background: rgba(2, 44, 34, 0.5);
+      border-radius: 8px;
+      border: 1px dashed rgba(251, 191, 36, 0.2);
+    }
+
+    .modal-btn {
+      background: var(--accent-red);
+      color: var(--gold-light);
+      border: 1px solid var(--gold-bright);
+      padding: 10px 30px;
+      border-radius: 30px;
+      font-size: 1rem;
+      letter-spacing: 0.2em;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: 'Noto Serif TC', serif;
+      font-weight: 600;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .modal-btn:hover {
+      background: var(--accent-red-light);
+      color: #fff;
+      transform: scale(1.05);
+      box-shadow: 0 0 15px var(--accent-red);
+    }
+
+    /* Confetti/Particles Container */
+    .particles-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 250;
+      overflow: hidden;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: var(--gold-bright);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--gold-bright);
+      opacity: 0;
+      animation: sparkle-anim 1.5s ease-out forwards;
+    }
+
+    @keyframes sparkle-anim {
+      0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--dx), var(--dy)) scale(0);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background decorations -->
+  <div class="bg-decorations">
+    <div class="moon"></div>
+    
+    <!-- Traditional cloud SVG 1 -->
+    <svg class="clouds-decor cloud-1" viewBox="0 0 100 50">
+      <path d="M10,40 C15,30 25,30 30,35 C35,25 50,25 55,35 C60,20 80,20 85,35 C90,30 95,32 98,40 Z" />
+      <path d="M25,43 C30,37 38,37 42,41 C47,33 58,33 62,41" />
+    </svg>
+    
+    <!-- Traditional cloud SVG 2 -->
+    <svg class="clouds-decor cloud-2" viewBox="0 0 100 50">
+      <path d="M10,40 C15,30 25,30 30,35 C35,25 50,25 55,35 C60,20 80,20 85,35 C90,30 95,32 98,40 Z" />
+    </svg>
+
+    <!-- Waves layers at bottom -->
+    <div class="waves-container">
+      <div class="wave wave1"></div>
+      <div class="wave wave2"></div>
+      <div class="wave wave3"></div>
+    </div>
+  </div>
+
+  <!-- Audio Controls -->
+  <div class="controls">
+    <button class="control-btn" id="soundBtn" aria-label="切換音效" title="開啟/關閉音效">
+      <!-- Mute Icon by default -->
+      <svg id="soundIcon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+        <path d="M6.717 3.55A.5.5 0 0 1 7 4v8a.5.5 0 0 1-.812.39L3.825 10.5H1.5A.5.5 0 0 1 1 10V6a.5.5 0 0 1 .5-.5h2.325l2.363-1.89a.5.5 0 0 1 .529-.06zM6 4.712L4.313 6.062 4.07 6.225H2v3.55h2.07l.243.163L6 11.288V4.712zM11.536 14.01A8.47 8.47 0 0 0 14 10A8.47 8.47 0 0 0 11.536 5.99l-.707.707A7.47 7.47 0 0 1 13 10a7.47 7.47 0 0 1-2.171 4.313l.707.702z"/>
+        <path d="M10.121 12.596A6.48 6.48 0 0 0 12 10a6.48 6.48 0 0 0-1.879-2.596l-.707.707A5.48 5.48 0 0 1 11 10a5.48 5.48 0 0 1-1.586 1.889l.707.707z"/>
+        <path d="M8.707 11.182A4.48 4.48 0 0 0 10 10a4.48 4.48 0 0 0-1.293-1.182l-.707.707A3.48 3.48 0 0 1 9 10a3.48 3.48 0 0 1-.99 1.182l.707.707z"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- App Main Frame -->
+  <div class="app-container">
+    
+    <!-- 1. ENVELOPE (Landing View) -->
+    <div class="envelope-box" id="envelope">
+      <!-- Corners -->
+      <div class="corner-decor corner-tl"></div>
+      <div class="corner-decor corner-tr"></div>
+      <div class="corner-decor corner-bl"></div>
+      <div class="corner-decor corner-br"></div>
+      
+      <div class="envelope-header">
+        <span class="envelope-title-small">仲夏蒲月 祥瑞安康</span>
+        <h1 class="envelope-title-large">端午安康</h1>
+      </div>
+      
+      <!-- Wax Seal -->
+      <div class="seal-container" id="openSealBtn">
+        <div class="seal-outer">
+          <div class="seal-inner-text">端午<br>啟封</div>
+        </div>
+      </div>
+      
+      <span class="seal-hint">點擊印章 开启安康</span>
+      
+      <div class="envelope-footer">
+        <p>長榮健康醫療</p>
+        <p><span>蘇專誠  謝麗玲</span>  敬邀</p>
+      </div>
+    </div>
+
+    <!-- 2. INNER GREETING CARD (Detailed View) -->
+    <div class="card-box" id="greetingCard">
+      <!-- Corner decorations for card -->
+      <div class="corner-decor corner-tl" style="opacity: 0.4; border-color: rgba(251,191,36,0.5)"></div>
+      <div class="corner-decor corner-tr" style="opacity: 0.4; border-color: rgba(251,191,36,0.5)"></div>
+      <div class="corner-decor corner-bl" style="opacity: 0.4; border-color: rgba(251,191,36,0.5)"></div>
+      <div class="corner-decor corner-br" style="opacity: 0.4; border-color: rgba(251,191,36,0.5)"></div>
+
+      <div class="card-header">
+        <!-- Ruyi gold pattern outline -->
+        <svg class="card-header-pattern" viewBox="0 0 200 40">
+          <path d="M10,20 Q50,0 100,20 Q150,40 190,20" stroke="currentColor" fill="none"/>
+          <circle cx="100" cy="20" r="3" fill="currentColor"/>
+          <path d="M70,20 Q100,5 130,20" stroke="currentColor" fill="none" opacity="0.5"/>
+        </svg>
+        <h2 class="card-title">端午安康</h2>
+        <div class="card-poem">「粽包分兩髻，艾束著危冠」</div>
+      </div>
+
+      <div class="card-content">
+        <p>欣逢端陽佳節，長榮健康醫療在此向您致上最誠摯的問候。</p>
+        <p>端午時節，正值仲夏之首，草木繁茂。在這充滿藥香與艾芬的日子裡，願香氣四溢的粽子為您帶來平安，懸掛的菖蒲與艾草為您辟邪驅病，守護身心。</p>
+        <p>長榮健康醫療衷心期盼您在工作與生活之餘，常保身心安泰，生活順意。願您與家人共享佳節的溫馨與喜樂，身心康寧，歲歲安瀾。</p>
+      </div>
+
+      <!-- Interactive Zongzi Blessing Draw -->
+      <div class="blessing-section">
+        <div class="blessing-title">粽夏抽福籤 ‧ 點粽迎安康</div>
+        <div class="zongzi-group">
+          
+          <!-- Zongzi 1: 健康安康 -->
+          <div class="zongzi-item" data-type="health">
+            <div class="zongzi-svg-wrap">
+              <svg class="zongzi-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <!-- Outer Leaves -->
+                <path d="M50,10 L90,75 C95,85 80,90 50,85 C20,90 5,85 10,75 Z" fill="#047857" />
+                <path d="M50,10 L50,85 C30,80 12,85 10,75 Z" fill="#065f46" opacity="0.8"/>
+                <!-- Wrapped Rope -->
+                <path d="M28,45 Q50,55 72,45" stroke="#fbbf24" stroke-width="2.5" fill="none" />
+                <path d="M22,55 Q50,65 78,55" stroke="#fbbf24" stroke-width="2.5" fill="none" />
+                <path d="M15,65 Q50,75 85,65" stroke="#fbbf24" stroke-width="2.5" fill="none" />
+                <!-- Highlight Leaf vein -->
+                <path d="M50,10 Q65,45 68,81" stroke="#059669" stroke-width="1.5" fill="none" opacity="0.6"/>
+              </svg>
+            </div>
+            <span class="zongzi-label">健康安康</span>
+          </div>
+
+          <!-- Zongzi 2: 平安喜樂 -->
+          <div class="zongzi-item" data-type="peace">
+            <div class="zongzi-svg-wrap">
+              <svg class="zongzi-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50,10 L90,75 C95,85 80,90 50,85 C20,90 5,85 10,75 Z" fill="#065f46" />
+                <path d="M50,10 L50,85 C30,80 12,85 10,75 Z" fill="#044e3f" opacity="0.8"/>
+                <path d="M25,48 Q50,38 75,48" stroke="#fde047" stroke-width="2.5" fill="none" />
+                <path d="M20,58 Q50,48 80,58" stroke="#fde047" stroke-width="2.5" fill="none" />
+                <path d="M15,68 Q50,58 85,68" stroke="#fde047" stroke-width="2.5" fill="none" />
+                <path d="M50,10 Q35,45 32,81" stroke="#10b981" stroke-width="1.5" fill="none" opacity="0.5"/>
+              </svg>
+            </div>
+            <span class="zongzi-label">平安喜樂</span>
+          </div>
+
+          <!-- Zongzi 3: 福瑞祥和 -->
+          <div class="zongzi-item" data-type="fortune">
+            <div class="zongzi-svg-wrap">
+              <svg class="zongzi-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50,10 L90,75 C95,85 80,90 50,85 C20,90 5,85 10,75 Z" fill="#0f766e" />
+                <path d="M50,10 L50,85 C30,80 12,85 10,75 Z" fill="#115e59" opacity="0.8"/>
+                <path d="M30,42 Q50,60 70,42" stroke="#fbbf24" stroke-width="2.5" fill="none" />
+                <path d="M24,53 Q50,70 76,53" stroke="#fbbf24" stroke-width="2.5" fill="none" />
+                <path d="M45,10 Q58,45 58,82" stroke="#14b8a6" stroke-width="1.5" fill="none" opacity="0.6"/>
+              </svg>
+            </div>
+            <span class="zongzi-label">福瑞祥和</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Senders Signature and Stamp -->
+      <div class="card-signature">
+        <div class="sig-text">
+          <div class="sig-org">長榮健康醫療</div>
+          <div class="sig-names">蘇專誠  謝麗玲 敬賀</div>
+        </div>
+        <!-- Red Seal Stamp -->
+        <div class="sig-seal">
+          <div class="seal-text-small">安康<br>之印</div>
+        </div>
+      </div>
+
+      <!-- Water decorative watermark -->
+      <svg class="card-dragon-boat" viewBox="0 0 200 80">
+        <path d="M10,50 C40,55 70,55 100,50 C120,47 130,40 140,30 C145,25 155,20 170,18 C175,17 180,18 185,22 C190,26 195,35 180,45 C170,50 160,52 150,54 C110,62 60,62 10,55 Z" fill="currentColor"/>
+        <path d="M185,22 L195,12 L198,15 L188,25 Z" fill="currentColor"/> <!-- Dragon horn -->
+        <circle cx="180" cy="30" r="2" fill="#000" /> <!-- Dragon eye -->
+        <!-- Oars -->
+        <path d="M45,55 L35,75 M70,54 L60,74 M95,53 L85,73 M120,51 L110,71" stroke="currentColor" stroke-width="2"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- 3. MODAL FOR BLESSING DETAILS -->
+  <div class="modal-overlay" id="blessingModal">
+    <div class="modal-box">
+      <!-- Traditional ruyi ornament -->
+      <svg class="modal-decor-top" viewBox="0 0 100 30">
+        <path d="M10,20 Q50,0 90,20" stroke="currentColor" fill="none"/>
+        <circle cx="50" cy="12" r="3" fill="currentColor"/>
+      </svg>
+      
+      <div class="modal-seal-title" id="modalTitle">健康籤</div>
+      
+      <div class="modal-blessing-text" id="modalText">
+        籤詩內容載入中...
+      </div>
+      
+      <button class="modal-btn" id="modalCloseBtn">納福收存</button>
+    </div>
+  </div>
+
+  <!-- Confetti/Particle layer -->
+  <div class="particles-layer" id="particlesContainer"></div>
+
+  <!-- JavaScript Interactions -->
+  <script>
+    // Audio and Synth State
+    let audioCtx = null;
+    let isSoundOn = true;
+    
+    const soundBtn = document.getElementById('soundBtn');
+    const soundIcon = document.getElementById('soundIcon');
+    const envelope = document.getElementById('envelope');
+    const greetingCard = document.getElementById('greetingCard');
+    const openSealBtn = document.getElementById('openSealBtn');
+    const blessingModal = document.getElementById('blessingModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalText = document.getElementById('modalText');
+    const modalCloseBtn = document.getElementById('modalCloseBtn');
+    const particlesContainer = document.getElementById('particlesContainer');
+
+    // Mute SVG Path and Unmute SVG Path
+    const soundOnSVG = `
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+        <path d="M11.536 14.01A8.47 8.47 0 0 0 14 10A8.47 8.47 0 0 0 11.536 5.99l-.707.707A7.47 7.47 0 0 1 13 10a7.47 7.47 0 0 1-2.171 4.313l.707.702z"/>
+        <path d="M3.5 3.5c0-.663.537-1.2 1.2-1.2h2.6c.663 0 1.2.537 1.2 1.2v9c0 .663-.537 1.2-1.2 1.2H4.7c-.663 0-1.2-.537-1.2-1.2v-9z"/>
+        <path d="M10.121 12.596A6.48 6.48 0 0 0 12 10a6.48 6.48 0 0 0-1.879-2.596l-.707.707A5.48 5.48 0 0 1 11 10a5.48 5.48 0 0 1-1.586 1.889l.707.707z"/>
+        <path d="M6.717 3.55A.5.5 0 0 1 7 4v8a.5.5 0 0 1-.812.39L3.825 10.5H1.5A.5.5 0 0 1 1 10V6a.5.5 0 0 1 .5-.5h2.325l2.363-1.89a.5.5 0 0 1 .529-.06zM6 4.712L4.313 6.062 4.07 6.225H2v3.55h2.07l.243.163L6 11.288V4.712z"/>
+      </svg>
+    `;
+    const soundOffSVG = `
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+        <path d="M6.717 3.55A.5.5 0 0 1 7 4v8a.5.5 0 0 1-.812.39L3.825 10.5H1.5A.5.5 0 0 1 1 10V6a.5.5 0 0 1 .5-.5h2.325l2.363-1.89a.5.5 0 0 1 .529-.06zM6 4.712L4.313 6.062 4.07 6.225H2v3.55h2.07l.243.163L6 11.288V4.712zM11.536 14.01A8.47 8.47 0 0 0 14 10A8.47 8.47 0 0 0 11.536 5.99l-.707.707A7.47 7.47 0 0 1 13 10a7.47 7.47 0 0 1-2.171 4.313l.707.702z"/>
+        <path d="M10.121 12.596A6.48 6.48 0 0 0 12 10a6.48 6.48 0 0 0-1.879-2.596l-.707.707A5.48 5.48 0 0 1 11 10a5.48 5.48 0 0 1-1.586 1.889l.707.707z"/>
+        <path d="M8.707 11.182A4.48 4.48 0 0 0 10 10a4.48 4.48 0 0 0-1.293-1.182l-.707.707A3.48 3.48 0 0 1 9 10a3.48 3.48 0 0 1-.99 1.182l.707.707z"/>
+      </svg>
+    `;
+
+    // Dynamic generation of floating leaves in the background
+    function createLeaf() {
+      const leaf = document.createElement('div');
+      leaf.classList.add('floating-leaf');
+      leaf.style.left = Math.random() * 100 + 'vw';
+      leaf.style.width = Math.random() * 20 + 20 + 'px';
+      leaf.style.height = leaf.style.width;
+      leaf.style.animationDuration = Math.random() * 10 + 10 + 's';
+      leaf.style.animationDelay = Math.random() * 5 + 's';
+      document.querySelector('.bg-decorations').appendChild(leaf);
+      
+      // Remove after animation completes
+      setTimeout(() => {
+        leaf.remove();
+      }, 20000);
+    }
+
+    // Spawn initial leaves and schedule intervals
+    for (let i = 0; i < 8; i++) {
+      createLeaf();
+    }
+    setInterval(createLeaf, 2500);
+
+    // Initial audio context setup
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+    }
+
+    // Toggle Sound Button
+    soundBtn.addEventListener('click', () => {
+      initAudio();
+      isSoundOn = !isSoundOn;
+      if (isSoundOn) {
+        soundBtn.innerHTML = soundOnSVG;
+        playChime([261.63, 329.63, 392.00]); // Play warm opening C major chord
+      } else {
+        soundBtn.innerHTML = soundOffSVG;
+      }
+    });
+
+    // Synthesize Pentatonic Chinese Chimes (C-D-E-G-A Pentatonic)
+    function playChime(frequencies, type = 'sine', duration = 1.0) {
+      if (!isSoundOn || !audioCtx) return;
+      
+      const now = audioCtx.currentTime;
+      
+      frequencies.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+        
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+        
+        // Volume Envelope: rapid attack, smooth exponential decay
+        gainNode.gain.setValueAtTime(0, now + idx * 0.12);
+        gainNode.gain.linearRampToValueAtTime(0.2, now + idx * 0.12 + 0.05);
+        gainNode.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + duration);
+        
+        osc.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+        
+        osc.start(now + idx * 0.12);
+        osc.stop(now + idx * 0.12 + duration + 0.1);
+      });
+    }
+
+    // Opening the Envelope
+    openSealBtn.addEventListener('click', () => {
+      initAudio();
+      
+      // Play Chinese pentatonic chime: C5 - D5 - G5 - A5 - C6
+      playChime([523.25, 587.33, 783.99, 880.00, 1046.50], 'triangle', 1.8);
+      
+      // CSS animations
+      envelope.classList.add('opened-envelope');
+      setTimeout(() => {
+        greetingCard.classList.add('opened-card');
+      }, 500);
+    });
+
+    // Blessing Data focused on health (適合長榮健康醫療)
+    const blessings = {
+      health: {
+        title: "健康安康籤",
+        text: "【身心康泰，福體無憂】<br><br>長榮健康醫療祝您：<br>五色絲線縛健康，百病退散精神爽。仲夏陽氣方盛，最宜調養身心。願您在生活中保有規律作息與愉悅心境，氣血充沛，百邪不侵，安享福壽康寧。"
+      },
+      peace: {
+        title: "平安喜樂籤",
+        text: "【歲歲平安，喜樂常駐】<br><br>長榮健康醫療祝您：<br>懸艾插蒲驅千災，香包庇護遠塵霾。人生最貴是平安，願您在此佳節裡，放下繁忙，調養生息。生活和順如意，時時展顏歡笑，歲歲無慮無憂。"
+      },
+      fortune: {
+        title: "福瑞祥和籤",
+        text: "【福瑞呈祥，闔家康樂】<br><br>長榮健康醫療祝您：<br>粽香飄溢慶團圓，福運綿長入華軒。願您與家人福慧雙增、闔家康健。多品溫熱佳茗、共享天倫，讓身心歸於詳和，迎納滿堂吉慶與安康。"
+      }
+    };
+
+    // Particles/Sparkles on Click
+    function spawnSparkles(x, y) {
+      const particleCount = 20;
+      for (let i = 0; i < particleCount; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.classList.add('sparkle');
+        
+        // Randomize direction and distance
+        const angle = Math.random() * Math.PI * 2;
+        const velocity = Math.random() * 80 + 40;
+        const dx = Math.cos(angle) * velocity + 'px';
+        const dy = Math.sin(angle) * velocity + 'px';
+        
+        sparkle.style.setProperty('--dx', dx);
+        sparkle.style.setProperty('--dy', dy);
+        
+        // Spawn position
+        sparkle.style.left = x + 'px';
+        sparkle.style.top = y + 'px';
+        
+        // Random color tints from Gold to light yellow
+        const colorIndex = Math.random();
+        if (colorIndex > 0.6) {
+          sparkle.style.background = '#ffffff';
+          sparkle.style.boxShadow = '0 0 8px #ffffff';
+        } else if (colorIndex > 0.3) {
+          sparkle.style.background = 'var(--gold-light)';
+          sparkle.style.boxShadow = '0 0 8px var(--gold-light)';
+        }
+        
+        particlesContainer.appendChild(sparkle);
+        
+        // Auto-remove
+        setTimeout(() => {
+          sparkle.remove();
+        }, 1500);
+      }
+    }
+
+    // Zongzi items click interactions
+    const zongziItems = document.querySelectorAll('.zongzi-item');
+    zongziItems.forEach(item => {
+      item.addEventListener('click', (e) => {
+        const type = item.getAttribute('data-type');
+        const data = blessings[type];
+        
+        // Play traditional high chime arpeggio (E5 - G5 - A5 - D6)
+        playChime([659.25, 783.99, 880.00, 1174.66], 'sine', 1.5);
+        
+        // Spawn sparkles centered on the click event or item center
+        const rect = item.getBoundingClientRect();
+        const clickX = e.clientX || (rect.left + rect.width / 2);
+        const clickY = e.clientY || (rect.top + rect.height / 2);
+        spawnSparkles(clickX, clickY);
+
+        // Populate and open Modal
+        setTimeout(() => {
+          modalTitle.textContent = data.title;
+          modalText.innerHTML = data.text;
+          blessingModal.classList.add('active');
+        }, 300);
+      });
+    });
+
+    // Close Modal Interaction
+    modalCloseBtn.addEventListener('click', () => {
+      // Play short closing chime (G5 - E5)
+      playChime([783.99, 659.25], 'sine', 0.6);
+      blessingModal.classList.remove('active');
+    });
+
+    // Close modal when clicking outer overlay
+    blessingModal.addEventListener('click', (e) => {
+      if (e.target === blessingModal) {
+        playChime([783.99, 659.25], 'sine', 0.6);
+        blessingModal.classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>
